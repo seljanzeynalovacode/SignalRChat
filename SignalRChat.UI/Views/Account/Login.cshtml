@@ -1,0 +1,255 @@
+﻿@model SignalRChat.DTOs.LoginDto
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<link rel="stylesheet" href="~/css/account-login.css" />
+<style>
+    /* ==========================
+       Full Page Background
+    ========================== */
+
+    html,
+    body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #00c6ff 0%, #4facfe 35%, #6a82fb 70%, #9b5cff 100%);
+        background-attachment: fixed;
+        font-family: "Segoe UI", sans-serif;
+        overflow-x: hidden;
+    }
+
+    /* ==========================
+       Login Section
+    ========================== */
+
+    .login-page {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+    }
+
+    /* ==========================
+       Login Card
+    ========================== */
+
+    .login-card {
+        width: 450px;
+        border: none;
+        border-radius: 25px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+        overflow: hidden;
+    }
+
+    .card-body {
+        padding: 40px;
+        color: #212529;
+    }
+
+    /* ==========================
+       Typography
+    ========================== */
+
+    .card-title {
+        font-size: 42px;
+        font-weight: 700;
+        color: #222;
+    }
+
+    .text-muted {
+        color: #6c757d !important;
+    }
+
+    .small {
+        color: #555;
+    }
+
+    /* ==========================
+       Inputs
+    ========================== */
+
+    .input-group {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
+    }
+
+    .input-group-text {
+        background: #fff;
+        border: 1px solid #dee2e6;
+        border-right: none;
+    }
+
+    .form-control {
+        border: 1px solid #dee2e6;
+        border-left: none;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+        .form-control:focus {
+            border-color: #6a82fb;
+            box-shadow: 0 0 0 .2rem rgba(106, 130, 251, .2);
+        }
+
+    /* ==========================
+       Checkbox
+    ========================== */
+
+    .form-check-label {
+        color: #333;
+    }
+
+    .form-check-input:checked {
+        background-color: #6a82fb;
+        border-color: #6a82fb;
+    }
+
+    /* ==========================
+       Login Button
+    ========================== */
+
+    .btn-gradient {
+        background: linear-gradient(90deg, #00c6ff, #6a5cff);
+        border: none;
+        color: #fff !important;
+        font-size: 22px;
+        font-weight: 600;
+        border-radius: 10px;
+        transition: .3s;
+    }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, .2);
+        }
+
+    /* ==========================
+       Social Buttons
+    ========================== */
+
+    .social-btn {
+        width: 120px;
+        border-radius: 30px;
+        transition: .3s;
+    }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+        }
+
+    /* ==========================
+       Links
+    ========================== */
+
+    .login-card a {
+        color: #0d6efd;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .login-card a:hover {
+            color: #084298;
+            text-decoration: underline;
+        }
+
+    /* ==========================
+       Footer
+    ========================== */
+
+    footer {
+        background: transparent !important;
+        border-top: none !important;
+        color: white !important;
+    }
+
+        footer a {
+            color: white !important;
+        }
+
+    /* ==========================
+       Validation Errors
+    ========================== */
+
+    .text-danger {
+        color: #dc3545 !important;
+        font-size: 14px;
+    }
+
+    /* ==========================
+       Responsive
+    ========================== */
+
+    
+</style>
+
+<section class="login-page d-flex align-items-center justify-content-center">
+    <div class="login-card card shadow-lg">
+        <div class="card-body p-4">
+            <h2 class="card-title text-center mb-3">Welcome back</h2>
+            <p class="text-center text-muted mb-4">Sign in to continue to SignalRChat</p>
+
+            <form asp-action="Login" asp-controller="Account" method="post">
+                @Html.AntiForgeryToken()
+                <div class="mb-3 input-group-lg">
+                    <label asp-for="Email" class="form-label visually-hidden">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-gradient">📧</span>
+                        <input asp-for="Email" class="form-control form-control-lg"
+                            placeholder="Email" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3 input-group-lg">
+                    <label asp-for="Password" class="form-label visually-hidden">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-gradient">🔒</span>
+                        <input asp-for="Password" class="form-control form-control-lg"
+                            placeholder="Password" type="password" />
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label">Remember me</label>
+                    </div>
+                    <a asp-controller="Account" asp-action="Index" class="small">Forgot password?</a>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-primary btn-lg btn-gradient">Sign in</button>
+                </div>
+
+                <div class="text-center text-muted small mb-0">or sign in with</div>
+                <div class="d-flex gap-2 justify-content-center mt-3">
+                    <button type="button" class="btn btn-outline-secondary btn-sm social-btn">Google
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm social-btn">GitHub
+                    </button>
+                </div>
+
+                <div class="text-center mt-4 small">
+                    Don't have an account? <a asp-controller="Account" asp-action="Index">Register</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}
+

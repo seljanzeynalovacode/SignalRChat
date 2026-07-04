@@ -1,0 +1,38 @@
+.login-page {
+ min-height: calc(100vh -160px);
+ background: linear-gradient(135deg, rgba(110,231,183,0.9)0%, rgba(59,130,246,0.85)50%, rgba(139,92,246,0.8)100%);
+ padding:40px16px;
+}
+
+.login-card {
+ width:100%;
+ max-width:420px;
+ border-radius:16px;
+ overflow: hidden;
+}
+
+.login-card .card-body {
+ background: linear-gradient(180deg, rgba(255,255,255,0.95)0%, rgba(255,255,255,0.9)100%);
+}
+
+.btn-gradient {
+ background: linear-gradient(90deg, #6366F10%, #06B6D4100%);
+ border: none;
+ color: #fff;
+ font-weight:600;
+ box-shadow:06px18px rgba(37,99,235,0.2);
+}
+
+.input-group-text.bg-gradient {
+ background: linear-gradient(90deg, #06B6D40%, #6366F1100%);
+ color: #fff;
+ border: none;
+}
+
+.social-btn {
+ min-width:110px;
+}
+
+@media (max-width:576px) {
+ .login-card { max-width:100%; border-radius:12px; }
+}
